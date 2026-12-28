@@ -1,10 +1,10 @@
-# Research Papers — Reading Notes
+# 10 Research Papers in 10 Days
 
-A collection of learning notes on ten papers covering language models, reasoning, retrieval, agents and efficient training.
+I took on a challenge to read one research paper every day for 10 days. I wanted a place to keep track of what I was learning about language models, reasoning, retrieval, agents and efficient training.
 
-These are secondary notes, not original papers or claims of independent experimental results. Reported benchmark numbers are credited to their original authors. Follow-up experiments and questions are proposals unless explicitly accompanied by results and reproducibility details.
+This repository is also my revision notebook. Whenever I need to revisit a paper, I can come back here to refresh the core ideas, methods, key results and limitations without reading the entire paper again from scratch. I've included the original paper links for when I need more detail.
 
-The notes were revised with AI assistance for clarity, source attribution and factual accuracy in December 2026. The original papers remain the authoritative source; this collection is not a comprehensive literature review or a plagiarism-certification report.
+The benchmark results belong to the paper authors; the notes and proposed experiments are for learning, not claims of original research. The notes were revised with AI assistance for clarity, source attribution and factual accuracy in December 2026.
 
 ## Reading sequence
 
