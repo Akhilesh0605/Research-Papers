@@ -21,4 +21,4 @@ The benchmark results belong to the paper authors; the notes and proposed experi
 | 9 | [Llama 3](Llama_3.md) | [Grattafiori et al. (2024)](https://arxiv.org/abs/2407.21783) |
 | 10 | [DeepSeek-R1](DeepSeek-R1.md) | [DeepSeek-AI (2025), v1](https://arxiv.org/abs/2501.12948v1) |
 
-The learning sequence is intentionally thematic rather than chronological. For future notes, link the paper, cite the exact result or section, distinguish the authors' evidence from interpretation, and record unanswered questions or reproducible experiments separately.
+
