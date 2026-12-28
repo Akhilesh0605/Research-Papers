@@ -1,214 +1,38 @@
 # Day 1: Language Models are Few-Shot Learners (GPT-3)
 
-## Paper Information
+**Paper:** Tom B. Brown et al., OpenAI, 2020. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165) · [Full paper](https://arxiv.org/pdf/2005.14165v4)
 
-**Title:** Language Models are Few-Shot Learners
-**Authors:** Tom B. Brown et al.
-**Organization:** OpenAI
-**Year:** 2020
+## Research question
 
----
+How far can a pretrained language model generalize to a new task from instructions and examples in its input, without updating its weights for that task?
 
-## Problem Definition
+GPT-3 is an autoregressive Transformer. The paper investigates a range of model sizes up to 175 billion parameters, trained on a mixture of filtered web text, WebText2, two book datasets and Wikipedia (Sections 2.1–2.3).
 
-Prior to GPT-3, achieving strong performance on NLP tasks typically required task-specific fine-tuning using large labeled datasets. Although pre-trained language models had become increasingly capable, adapting them to new tasks often required thousands of examples and additional parameter updates.
+## In-context learning
 
-The central question of this paper is:
+- **Zero-shot:** specify the task without worked examples.
+- **One-shot:** include one worked example.
+- **Few-shot:** include several examples in the prompt, followed by a new input.
 
-> Can a sufficiently large language model perform new tasks without task-specific fine-tuning, using only instructions or a few examples provided in the prompt?
+These are evaluation conditions, not three training algorithms. In all three cases the model's parameters are unchanged at test time. It is predicting tokens conditional on the supplied context. The authors discuss the possibility that pretraining supports a kind of meta-learning, but this is an interpretation rather than proof of how the internal computation works.
 
----
+## Evidence from the paper
 
-## Core Idea
+[Section 3](https://arxiv.org/pdf/2005.14165v4#page=10) reports results for language modeling, translation, open-domain question answering, reading comprehension, arithmetic and other tasks. Larger models generally improved few-shot results; on some benchmarks they approached task-specific fine-tuned systems. This is not universal: the paper also identifies tasks on which few-shot learning still struggles.
 
-GPT-3 scales the transformer-based language modeling approach to 175 billion parameters and evaluates whether scale alone can unlock more general capabilities.
+The experiment changes model scale within a particular training recipe. It does not establish that parameter count alone explains every improvement. Data, compute, prompt design and evaluation choices matter.
 
-Instead of updating model weights for each task, GPT-3 performs tasks through:
+## Limitations worth keeping in mind
 
-* Zero-shot learning
-* One-shot learning
-* Few-shot learning
+Section 4 investigates overlapping training and benchmark data, which can complicate the interpretation of test accuracy. Sections 5–6 discuss limitations of autoregressive language modeling, computational requirements and social biases. Fluent answers are not necessarily accurate answers.
 
-The authors hypothesize that large language models may develop a form of implicit meta-learning during pre-training, allowing them to adapt to new tasks through context alone.
+## Questions to explore
 
----
+- How robust are few-shot results when the same demonstrations are reordered or replaced?
+- For a small model, does adding examples outperform spending the same token budget on a clearer task instruction?
 
-## Key Concepts
+A possible experiment would use a fixed model and held-out dataset, vary the number of examples, and report accuracy together with prompt token counts. This is a proposed experiment, not a completed reproduction.
 
-### Zero-Shot Learning
+## Next in the reading sequence
 
-The model receives only a task description and must perform the task without examples.
-
-### One-Shot Learning
-
-The model is given a single example before solving the task.
-
-### Few-Shot Learning
-
-The model receives a small number of examples within the prompt and uses them to infer the task.
-
-### In-Context Learning
-
-Rather than updating parameters, the model learns from examples provided directly in the prompt during inference.
-
-### Scaling Laws
-
-Model performance improves predictably as model size, dataset size, and compute increase.
-
----
-
-## Methodology
-
-### Training Data
-
-GPT-3 was trained on a mixture of datasets, including:
-
-* Filtered Common Crawl
-* WebText2
-* Books1
-* Books2
-* Wikipedia
-
-The authors implemented filtering techniques to improve data quality and reduce noise.
-
-### Model Sizes
-
-The paper trained models ranging from millions of parameters to:
-
-**GPT-3: 175 Billion Parameters**
-
-This represented one of the largest language models ever trained at the time.
-
-### Evaluation Strategy
-
-Models were evaluated without gradient updates in:
-
-* Zero-shot settings
-* One-shot settings
-* Few-shot settings
-
-This allowed the authors to measure how well capabilities emerged from pre-training alone.
-
----
-
-## Key Findings
-
-### 1. Scale Matters
-
-One of the most important findings was that performance continued improving as model size increased.
-
-There was no clear evidence that capabilities had saturated.
-
-### 2. Emergent Capabilities
-
-As model size increased, GPT-3 developed abilities that were weak or absent in smaller models.
-
-These included:
-
-* Translation
-* Question answering
-* Text completion
-* Reasoning-like behavior
-* Arithmetic tasks
-* Word manipulation tasks
-
-### 3. Few-Shot Learning Works
-
-GPT-3 achieved strong performance across many benchmarks using only examples in the prompt, without task-specific fine-tuning.
-
-### 4. Competitive With Fine-Tuned Systems
-
-On several benchmarks, GPT-3 approached or matched state-of-the-art fine-tuned systems despite receiving no gradient updates.
-
----
-
-## Experiments and Results
-
-The authors evaluated GPT-3 across a wide variety of NLP tasks, including:
-
-* Translation
-* Reading comprehension
-* Question answering
-* Cloze tasks
-* Commonsense reasoning
-* Arithmetic
-* Word unscrambling
-
-Performance generally improved as parameter count increased.
-
-The 175B model consistently outperformed smaller variants and demonstrated strong few-shot learning capabilities.
-
----
-
-## Limitations
-
-The authors identified several limitations:
-
-### Weak Reasoning
-
-GPT-3 struggled on tasks requiring robust multi-step reasoning and logical consistency.
-
-### Hallucinations
-
-The model could generate convincing but incorrect information.
-
-### Bias
-
-Because GPT-3 was trained on internet-scale data, societal and cultural biases present in the data could appear in model outputs.
-
-### Computational Cost
-
-Training GPT-3 required enormous computational resources, making replication difficult.
-
-### Data Contamination
-
-The authors investigated whether benchmark examples may have appeared in the training corpus, potentially inflating performance.
-
-### Autoregressive Constraints
-
-Unlike bidirectional models, GPT-3 predicts tokens left-to-right, which can limit performance on some tasks.
-
----
-
-## Why This Paper Matters
-
-GPT-3 changed the dominant paradigm in NLP.
-
-Before GPT-3:
-
-> Train → Fine-tune → Deploy
-
-After GPT-3:
-
-> Pre-train at massive scale → Prompt → Solve tasks
-
-The paper demonstrated that scale alone can unlock surprisingly general capabilities and laid the foundation for modern large language models.
-
-Many systems that followed—including ChatGPT—can trace their origins back to ideas explored in this paper.
-
----
-
-## Personal Insights
-
-* The most surprising takeaway was that scaling alone produced major capability gains without introducing a fundamentally new architecture.
-* GPT-3 showed that prompting can sometimes replace task-specific fine-tuning.
-* The paper reinforced the importance of compute, data, and scale as drivers of AI progress.
-* Many capabilities we now associate with modern LLMs first became visible in GPT-3.
-
----
-
-## One-Line Summary
-
-GPT-3 demonstrated that scaling language models to 175 billion parameters enables strong zero-shot, one-shot, and few-shot performance across a wide range of tasks without task-specific fine-tuning.
-
----
-
-## Bridge to the Next Paper
-
-GPT-3 was powerful, but it was not reliably aligned with human intentions.
-
-It could complete text, but it was not designed to be helpful, honest, or instruction-following.
-
-This limitation led directly to the next major step:
-
-**InstructGPT (2022)** — teaching language models to follow human instructions using reinforcement learning from human feedback (RLHF).
+[InstructGPT](InstructGPT.md) addresses instruction following through human feedback. The connection is conceptual: GPT-3 establishes the in-context learning baseline, whereas the next paper asks how to improve the model's behavior through post-training.
